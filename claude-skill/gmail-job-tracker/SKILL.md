@@ -1,11 +1,19 @@
 ---
 name: gmail-job-tracker
-description: Build, refresh or update a live job-application tracker page from the user's Gmail (applications, rejections, online assessments, interviews, offers), with KPIs, filters, JD links and a refresh button. Use when asked to make a job tracker, track applications, or update the tracker.
+description: Build, refresh or update a live job-application tracker page from the user's Gmail (applications, rejections, online assessments, interviews, offers), with KPIs, filters, JD links and a refresh button; optionally add a daily new-roles feed (job radar) and auto-tailored resumes. Use when asked to make a job tracker, track applications, update the tracker, find new roles daily, or auto-write resumes for picked roles.
 ---
 
 # Gmail job-application tracker
 
-The end result is a private artifact page that is a copy of `assets/tracker.html`. It has KPI cards, a pipeline bar, a weekly chart, status chips, header filters, inline editing, a JD column, paste-a-JD auto-fill, and a "↻ Update from Gmail" button. The data lives in the page's database and is refreshed daily by a scheduled task.
+The end result is a private artifact page that is a copy of `assets/tracker.html`. It has KPI cards, a pipeline bar, a weekly chart, status chips, header filters, inline editing, a JD column, paste-a-JD auto-fill, a "To apply" table (① resume → ② applied → ③ reach out), a target-companies tab, and a "↻ Update from Gmail" button. The data lives in the page's database and is refreshed daily by a scheduled task.
+
+Two optional modules turn it into a full pipeline:
+- **🛰 Job radar** (`references/job-radar.md`): a daily task finds fresh roles (newest first) and fills the "Job radar" tab; the user clicks ✋ Want or Skip.
+- **✍️ Resume writer** (`references/resume-writer.md`): ✋ Want wakes a task that tailors the resume, ticks "① Resume ready" and drafts the hand-off.
+
+```
+radar (daily) → 🛰 tab → ✋ Want → To apply + resume writer → user submits → Gmail sync marks Applied
+```
 
 **Needs:** a Gmail connector, the Artifact tools (`mcp__claude-artifacts__*`), and scheduled tasks. If Gmail is missing, ask the user to connect it first.
 
@@ -74,10 +82,11 @@ Each row is one document in the collection `apps`. The doc id is `a001`, `a002`,
    - `__SUBTITLE__`: e.g. "Fall 2026 recruiting · PM · Data".
    - `__GMAIL__`: their address.
    - `__TRIGGER_ID__`: leave it for now; it is filled in step 7.
+   - `__RESUME_TRIGGER_ID__`: leave as-is unless the resume-writer module is set up.
 2. Read the artifact guide (`mcp__claude-artifacts__guide`, topic `pages`), then call `describe_capabilities`.
 3. Publish with `publish_files` and title "Job Application Tracker".
 4. Declare these capabilities with `declare_capabilities`:
-   - **db** with collection `apps` and doc `meta/status`. Rules: owner can read and interact; writes by the owner or admin.
+   - **db** with collections `apps`, `targets`, `leads` and docs `meta/status`, `meta/radar`. Rules: owner can read and interact; writes by the owner or admin.
    - **user**
    - **mcp**, allowing the "Claude Code Remote" server's `fire_trigger` tool. This powers the refresh button.
    - **sample**. This powers JD auto-fill.
@@ -97,6 +106,9 @@ Each row is one document in the collection `apps`. The doc id is `a001`, `a002`,
 
 ### 8. Report
 Give the user the totals by status, and flag ⏰ any OA or interview due within 7 days. If an OA was missed, offer to draft a polite email asking to reopen it.
+
+### 9. Offer the optional modules
+After the report, offer the job radar and the resume writer in one line each. If the user wants them, follow `references/job-radar.md` and `references/resume-writer.md`.
 
 ## Later runs (daily task, the ↻ button, or "update my tracker")
 1. Read `meta/status.lastRun`. Scan from lastRun minus 2 days using the queries in step 2.

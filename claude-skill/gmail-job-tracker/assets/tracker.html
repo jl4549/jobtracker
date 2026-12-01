@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,6 +11,7 @@
 :root{
   --bg:#f7f7f5; --panel:#ffffff; --ink:#1b1b1f; --ink2:#5d5d66; --ink3:#9a9aa3; --line:#e7e6e1; --line2:#f0efea;
   --accent:#2d4bff; --accent-soft:#eef1ff;
+  --s-todo:#2d4bff; --s-todo-bg:#eef1ff;
   --s-applied:#6b7280; --s-applied-bg:#f1f2f4;
   --s-progress:#b45309; --s-progress-bg:#fff4e0;
   --s-interview:#0f7b4f; --s-interview-bg:#e3f6ec;
@@ -117,8 +119,8 @@ td.jdc{white-space:nowrap;min-width:110px}
 .pop label .c{margin-left:auto;color:var(--ink3);font-size:12px;font-variant-numeric:tabular-nums}
 .pop .ps-sort{display:flex;gap:6px;margin-bottom:8px}
 .pop .ps-sort button{flex:1;padding:5px;font-size:12px}
-th.c-star,td.c-star{position:sticky;left:0;z-index:1;background:var(--panel);width:38px;min-width:38px}
-th.c-co,td.co{position:sticky;left:38px;z-index:1;background:var(--panel);box-shadow:1px 0 0 var(--line2)}
+th.c-star,td.c-star{position:sticky;left:0;z-index:1;background:var(--panel);width:30px;min-width:30px;max-width:30px;padding-left:8px;padding-right:4px}
+th.c-co,td.co{position:sticky;left:30px;z-index:1;background:var(--panel);box-shadow:1px 0 0 var(--line2)}
 thead th.c-star,thead th.c-co{z-index:3;background:#fbfbf9}
 tbody tr:hover td.c-star,tbody tr:hover td.co{background:#fcfcfa}
 .syncbtn{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
@@ -133,6 +135,81 @@ tbody tr:hover td.c-star,tbody tr:hover td.co{background:#fcfcfa}
 .ap-msg{font-size:12px;color:var(--ink2)}
 tr.flash td{animation:flash 2.4s ease}
 @keyframes flash{0%,40%{background:#eef1ff}100%{background:transparent}}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.tab{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:9px 14px;font-weight:600;color:var(--ink2);margin-bottom:-1px}
+.tab:hover{color:var(--ink);border-bottom-color:transparent}
+.tab.on,.tab.on:hover{color:var(--ink);border-bottom-color:var(--ink)}
+.tab .n{font-weight:500;color:var(--ink3);margin-left:5px;font-variant-numeric:tabular-nums}
+.thd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.thd .hint{font-size:13px;color:var(--ink2)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+.tcard{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--ink3);border-radius:var(--radius);padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.tcard.p-high{border-left-color:var(--accent)}
+.tcard.p-medium{border-left-color:var(--s-progress)}
+.tc-h{display:flex;align-items:center;gap:8px}
+.tc-name{font-size:16px;font-weight:700;flex:1}
+.tc-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 4px}
+.tc-apps{font-size:12px;font-weight:600;padding:3px 9px;border-radius:6px;background:#f1f1ec;color:var(--ink2);cursor:pointer;border:0}
+.tc-apps.has{background:var(--s-interview-bg);color:var(--s-interview)}
+.tc-l{font-size:11px;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.04em;margin-top:6px}
+.tc-v{font-size:13px}
+td.co{max-width:150px}
+td.co .ed{max-width:118px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+td.co .ed:focus{max-width:none;white-space:normal}
+.ed.clamp:not(:focus){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+td.role{min-width:200px;max-width:280px}
+.sec-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 10px}
+.sec-h h2{font-size:16px;font-weight:700;margin:0;letter-spacing:-.01em}
+.sec-h h2 .n{font-weight:500;color:var(--ink3);margin-left:4px;font-variant-numeric:tabular-nums}
+.sec-h .hint{font-size:12px;color:var(--ink2);flex:1}
+.tablewrap.prep{max-height:440px;margin-bottom:26px;border-color:#d9defc}
+.tablewrap.prep table{min-width:980px}
+.steps{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.step{font-size:12px;padding:3px 8px;border-radius:999px;border:1px dashed #cfcdc6;background:#fff;color:var(--ink2);font-weight:500}
+.step:hover{border-color:var(--accent);color:var(--accent)}
+.step.on{border:1px solid var(--s-interview);background:var(--s-interview-bg);color:var(--s-interview);font-weight:600}
+.step.next{border-style:solid;border-color:var(--accent);color:var(--accent)}
+.arr{color:var(--ink3);font-size:11px}
+.jdt{border:0;font:inherit;font-size:12px;font-weight:600;padding:2px 7px;border-radius:6px;margin-left:4px;cursor:pointer;background:#e3f6ec;color:#0f7b4f}
+.jdt.none{background:#f1f1ec;color:var(--ink3);font-weight:500}
+.jdt:hover{filter:brightness(.95)}
+.modal-bg{position:fixed;inset:0;background:rgba(20,20,25,.45);z-index:60;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-bg.open{display:flex}
+.modal{background:#fff;border-radius:12px;width:min(760px,100%);max-height:90vh;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.modal-h{padding:16px 18px 10px;border-bottom:1px solid var(--line)}
+.modal-h .t{font-size:16px;font-weight:700}
+.modal-h .s{font-size:13px;color:var(--ink2);margin-top:2px}
+.modal-h .m{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:12px;color:var(--ink3)}
+.modal textarea{flex:1;min-height:320px;border:0;padding:14px 18px;font:inherit;font-size:13px;line-height:1.55;resize:none;outline:none}
+.modal-f{display:flex;gap:8px;justify-content:flex-end;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
+.modal-f .msg{flex:1;font-size:12px;color:var(--ink3)}
+
+/* ---- radar ---- */
+.rd-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 14px}
+.rd-head .hint{flex:1;font-size:12px;color:var(--ink2)}
+.rd-day{font-size:13px;font-weight:700;margin:18px 0 8px;display:flex;gap:8px;align-items:center}
+.rd-day .c{font-weight:500;color:var(--ink3)}
+.rd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
+.lead{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;display:flex;flex-direction:column;gap:6px;position:relative}
+.lead.f-new{border-color:#9fb0ff;box-shadow:0 0 0 2px var(--accent-soft)}
+.lead.st-skip{opacity:.45}
+.lead.st-want{border-color:var(--s-interview);background:#fbfefc}
+.ld-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fr{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.fr.new{background:var(--accent);color:#fff}.fr.d13{background:var(--s-interview-bg);color:var(--s-interview)}.fr.d47{background:var(--s-progress-bg);color:var(--s-progress)}.fr.unk,.fr.old{background:#f1f1ec;color:var(--ink3)}
+.stars{color:#e3a008;font-size:12px;letter-spacing:1px}
+.trk{font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;background:#f1f1ec;color:var(--ink2)}
+.ld-co{font-size:15px;font-weight:700;letter-spacing:-.01em}
+.ld-role{font-size:13px;color:var(--ink)}
+.ld-meta{font-size:12px;color:var(--ink2);display:flex;gap:10px;flex-wrap:wrap}
+.ld-why{font-size:12px;color:var(--ink2);line-height:1.5}
+.ld-act{display:flex;gap:6px;align-items:center;margin-top:4px}
+.ld-act a{font-size:12px;font-weight:600;color:var(--accent);text-decoration:none;margin-right:auto}
+.ld-act button{font-size:12px;padding:4px 10px}
+.ld-act .want.on{background:var(--s-interview);color:#fff;border-color:var(--s-interview)}
+.rs{font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;background:#f1f1ec;color:var(--ink2);white-space:nowrap}.rs-done{background:var(--s-interview-bg);color:var(--s-interview)}.rs-doing{background:var(--accent-soft);color:var(--accent)}.rs-blocked{background:var(--s-rejected-bg);color:var(--s-rejected)}
+.prot{font-size:11px;font-weight:600;color:var(--s-progress)}
+.sp-ok{color:var(--s-interview)}.sp-mid{color:var(--s-progress)}.sp-no{color:var(--s-rejected)}
 @media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.viz{grid-template-columns:1fr}.wrap{padding:18px 14px 40px}}
 </style>
 </head>
@@ -152,12 +229,20 @@ tr.flash td{animation:flash 2.4s ease}
 
   <div class="banner" id="banner"></div>
 
+  <nav class="tabs">
+    <button class="tab on" data-v="apps">📋 Applications<span class="n" id="tabAppsN"></span></button>
+    <button class="tab" data-v="radar">🛰 Job radar<span class="n" id="tabRadN"></span></button>
+    <button class="tab" data-v="targets">🎯 Target companies<span class="n" id="tabTgtN"></span></button>
+  </nav>
+
+  <div id="viewApps">
+
   <section class="kpis">
     <div class="kpi"><div class="l">Applications</div><div class="v" id="kTotal">–</div><div class="h" id="kTotalH"></div></div>
     <div class="kpi"><div class="l">Awaiting reply</div><div class="v" id="kOpen">–</div><div class="h">status = Applied</div></div>
     <div class="kpi"><div class="l">In process</div><div class="v" id="kProc" style="color:var(--s-interview)">–</div><div class="h">OA · interview · next step</div></div>
     <div class="kpi"><div class="l">Rejected / closed</div><div class="v" id="kRej">–</div><div class="h" id="kRejH"></div></div>
-    <div class="kpi"><div class="l">Response rate</div><div class="v" id="kResp">–</div><div class="h">any reply ÷ applications</div></div>
+    <div class="kpi"><div class="l">OA / interview rate</div><div class="v" id="kPos" style="color:var(--s-interview)">–</div><div class="h" id="kPosH">any reply: –</div></div>
   </section>
 
   <section class="viz">
@@ -165,17 +250,9 @@ tr.flash td{animation:flash 2.4s ease}
     <div class="card"><h3>Applications per week</h3><div class="weeks" id="weeks"></div><div class="wl" id="wl"></div></div>
   </section>
 
-  <div class="toolbar">
-    <div class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" placeholder="Search company, role, notes…"></div>
-    <select class="f" id="fType"><option value="">All types</option><option>Internship</option><option>Full-time</option><option>Program</option></select>
-    <select class="f" id="fTrack"><option value="">All tracks</option></select>
-    <label style="font-size:13px;color:var(--ink2);display:flex;gap:5px;align-items:center;cursor:pointer"><input type="checkbox" id="fStar"> Starred</label>
-    <label style="font-size:13px;color:var(--ink2);display:flex;gap:5px;align-items:center;cursor:pointer"><input type="checkbox" id="fHideRej"> Hide rejected</label>
-    <button id="btnCsv">Copy CSV</button>
-    <button class="primary" id="btnAdd">+ Add application</button>
-  </div>
+  <div class="sec-h"><h2>🎯 To apply · 准备投递<span class="n" id="prepN"></span></h2><span class="hint">① 简历改好 → ② 已投递 → ③ Reach out · 三步都完成后自动移到下面的已投递列表</span><button class="primary" id="btnAdd">+ Add from JD</button></div>
   <div class="addpanel" id="addPanel">
-    <div class="ap-h">Paste a job description — Claude fills company, role, type, track, link and key requirements.</div>
+    <div class="ap-h">Paste a job description — Claude fills company, role, type, track, link and key requirements, and adds it to To apply.</div>
     <textarea id="jdText" placeholder="Paste the full JD text here (a link alone works too, but the text gives much better results)…"></textarea>
     <div class="ap-row">
       <button class="primary" id="btnFill">✨ Auto-fill from JD</button>
@@ -183,6 +260,23 @@ tr.flash td{animation:flash 2.4s ease}
       <button id="btnCancel">Cancel</button>
       <span class="ap-msg" id="fillMsg"></span>
     </div>
+  </div>
+  <div class="tablewrap prep">
+    <table>
+      <thead><tr><th class="c-star">★</th><th class="c-co">Company</th><th>Role</th><th>JD</th><th>Progress</th><th>Type</th><th>Next step</th><th>Notes</th><th></th></tr></thead>
+      <tbody id="ptbody"></tbody>
+    </table>
+    <div class="empty" id="pempty" style="display:none">Nothing waiting — add a role with “+ Add from JD”.</div>
+  </div>
+
+  <div class="sec-h"><h2>📨 Applied · 已投递<span class="n" id="appliedN"></span></h2></div>
+  <div class="toolbar">
+    <div class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" placeholder="Search company, role, notes, JD text…"></div>
+    <select class="f" id="fType"><option value="">All types</option><option>Internship</option><option>Full-time</option><option>Program</option></select>
+    <select class="f" id="fTrack"><option value="">All tracks</option></select>
+    <label style="font-size:13px;color:var(--ink2);display:flex;gap:5px;align-items:center;cursor:pointer"><input type="checkbox" id="fStar"> Starred</label>
+    <label style="font-size:13px;color:var(--ink2);display:flex;gap:5px;align-items:center;cursor:pointer"><input type="checkbox" id="fHideRej"> Hide rejected</label>
+    <button id="btnCsv">Copy CSV</button>
   </div>
   <div class="chips" id="chips"></div>
 
@@ -194,16 +288,40 @@ tr.flash td{animation:flash 2.4s ease}
     <div class="empty" id="empty" style="display:none"></div>
   </div>
   <div class="foot"><span id="countTxt"></span><span>Statuses from email text only — anything marked “(role not in email)” is worth filling in. Changes save automatically.</span></div>
+  </div>
+
+
+  <div id="viewRadar" style="display:none">
+    <div class="rd-head">
+      <div class="hint">Filled every morning by the job-radar task · sorted <b>newest first</b>, then by fit · ✋ Want = add to “To apply” and wake the resume writer · <span id="radarSync"></span></div>
+      <label style="font-size:13px;color:var(--ink2);display:flex;gap:5px;align-items:center;cursor:pointer"><input type="checkbox" id="rHideSkip" checked> Hide skipped</label>
+      <select class="f" id="rDays"><option value="3">Last 3 days</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option></select>
+    </div>
+    <div id="radarBody"></div>
+  </div>
+  <div id="viewTargets" style="display:none">
+    <div class="thd">
+      <div class="hint">Companies to go after — sponsorship, open roles, next move. Every field is editable; the green badge counts matching rows in Applications.</div>
+      <button class="primary" id="btnAddT">+ Add company</button>
+    </div>
+    <div class="tgrid" id="tgrid"></div>
+  </div>
 </div>
 <div class="toast" id="toast"></div>
+<div class="modal-bg" id="jdModal"><div class="modal" role="dialog" aria-modal="true">
+  <div class="modal-h"><div class="t" id="jmCo"></div><div class="s" id="jmRole"></div><div class="m"><span id="jmLink"></span><span id="jmNote"></span></div></div>
+  <textarea id="jmText" placeholder="No JD text saved yet — paste the full job description here and click Save, so you can find it even after the posting is taken down."></textarea>
+  <div class="modal-f"><span class="msg" id="jmMsg"></span><button id="jmCopy">Copy</button><button id="jmClose">Close</button><button class="primary" id="jmSave">Save</button></div>
+</div></div>
 
 <script>
 const STATUSES=[
- {k:"Applied",c:"applied"},{k:"Invited to apply",c:"progress"},{k:"Online assessment",c:"progress"},{k:"Next step",c:"progress"},
+ {k:"To apply",c:"todo"},{k:"Applied",c:"applied"},{k:"Invited to apply",c:"progress"},{k:"Online assessment",c:"progress"},{k:"Next step",c:"progress"},
  {k:"Interview",c:"interview"},{k:"Final round",c:"interview"},{k:"Offer",c:"offer"},{k:"Rejected",c:"rejected"},{k:"Closed",c:"closed"},{k:"Withdrawn",c:"closed"}];
 const SCOLOR=Object.fromEntries(STATUSES.map(s=>[s.k,s.c]));
 const PROC=new Set(["Invited to apply","Online assessment","Next step","Interview","Final round","Offer"]);
 const DEAD=new Set(["Rejected","Closed","Withdrawn"]);
+const inTop=r=>r.status==="To apply"||(!!r.prepTrack&&!r.prepOutreach&&!DEAD.has(r.status));
 const TRACKS=["PM/TPM","Strategy/Ops","Data/BA","FDE/Solutions","Design/Marketing","Engineering","Other"];
 const TYPES=["Internship","Full-time","Program"];
 const COLS=[
@@ -227,10 +345,11 @@ TRACKS.forEach(t=>{const o=document.createElement("option");o.textContent=t;$("f
 function filtered(){
   const q=$("q").value.trim().toLowerCase(),ty=$("fType").value,tr=$("fTrack").value,st=$("fStar").checked,hr=$("fHideRej").checked;
   return rows.filter(r=>{
+    if(inTop(r))return false;
     for(const k in colFilters){const s=colFilters[k]; if(s.size&&!s.has(fval(r,k)))return false}
     if(ty&&r.type!==ty)return false; if(tr&&r.track!==tr)return false; if(st&&!r.starred)return false;
     if(hr&&DEAD.has(r.status))return false;
-    if(q&&!(`${r.company} ${r.role} ${r.notes} ${r.next} ${r.source}`.toLowerCase().includes(q)))return false;
+    if(q&&!(`${r.company} ${r.role} ${r.notes} ${r.next} ${r.source} ${r.jdText||""}`.toLowerCase().includes(q)))return false;
     return true;
   }).sort((a,b)=>{
     let x=a[sort.k]??"",y=b[sort.k]??""; if(sort.k==="starred"){x=a.starred?1:0;y=b.starred?1:0}
@@ -241,16 +360,19 @@ function filtered(){
 }
 
 function renderStats(){
-  const n=rows.length, open=rows.filter(r=>r.status==="Applied").length, proc=rows.filter(r=>PROC.has(r.status)).length, dead=rows.filter(r=>DEAD.has(r.status)).length;
+  const A=rows.filter(r=>r.status!=="To apply"), todo=rows.length-A.length;
+  const n=A.length, open=A.filter(r=>r.status==="Applied").length, proc=A.filter(r=>PROC.has(r.status)).length, dead=A.filter(r=>DEAD.has(r.status)).length;
   $("kTotal").textContent=n; $("kOpen").textContent=open; $("kProc").textContent=proc; $("kRej").textContent=dead;
-  const companies=new Set(rows.map(r=>r.company)).size; $("kTotalH").textContent=companies+" companies";
-  $("kResp").textContent=n?Math.round((n-open)/n*100)+"%":"–";
+  const companies=new Set(A.map(r=>r.company)).size; $("kTotalH").textContent=companies+" companies"+(todo?" · "+todo+" to apply":"");
+  const pos=A.filter(r=>PROC.has(r.status)||r.everProc).length;
+  $("kPos").textContent=n?Math.round(pos/n*100)+"%":"–";
+  $("kPosH").textContent="OA·interview·offer ÷ apps · any reply: "+(n?Math.round((n-open)/n*100)+"%":"–");
   $("kRejH").textContent=n?Math.round(dead/n*100)+"% of total":"";
   // pipeline
   const cnt={}; rows.forEach(r=>cnt[r.status]=(cnt[r.status]||0)+1);
   const pipe=$("pipe"),leg=$("legend"); pipe.innerHTML="";leg.innerHTML="";
   STATUSES.filter(s=>cnt[s.k]).forEach(s=>{
-    const sp=document.createElement("span"); sp.style.width=(cnt[s.k]/n*100)+"%"; sp.style.background=`var(--s-${s.c})`;
+    const sp=document.createElement("span"); sp.style.width=(cnt[s.k]/rows.length*100)+"%"; sp.style.background=`var(--s-${s.c})`;
     sp.title=`${s.k}: ${cnt[s.k]}`; sp.onclick=()=>{toggleStatus(s.k)}; pipe.appendChild(sp);
     leg.insertAdjacentHTML("beforeend",`<span><i style="background:var(--s-${s.c})"></i>${s.k}<b>${cnt[s.k]}</b></span>`);
   });
@@ -266,12 +388,33 @@ function renderStats(){
     $("wl").innerHTML=`<span>${all[0].slice(5)}</span><span>${all[all.length-1].slice(5)}</span>`;
   }
   // chips
-  const ch=$("chips"); ch.innerHTML="";
-  STATUSES.filter(s=>cnt[s.k]).forEach(s=>{const e=document.createElement("span");e.className="chip"+(statusFilter.has(s.k)?" on":"");e.innerHTML=`${s.k}<span class="n">${cnt[s.k]}</span>`;e.onclick=()=>toggleStatus(s.k);ch.appendChild(e)});
+  const ch=$("chips"); ch.innerHTML=""; const cnt2={}; rows.filter(r=>!inTop(r)).forEach(r=>cnt2[r.status]=(cnt2[r.status]||0)+1);
+  STATUSES.filter(s=>cnt2[s.k]).forEach(s=>{const e=document.createElement("span");e.className="chip"+(statusFilter.has(s.k)?" on":"");e.innerHTML=`${s.k}<span class="n">${cnt2[s.k]}</span>`;e.onclick=()=>toggleStatus(s.k);ch.appendChild(e)});
   const nAct=Object.values(colFilters).reduce((a,s)=>a+(s.size?1:0),0); if(nAct){const e=document.createElement("span");e.className="chip";e.textContent=`Clear all filters (${nAct}) ✕`;e.onclick=()=>{Object.values(colFilters).forEach(s=>s.clear());render()};ch.appendChild(e)}
 }
 function toggleStatus(k){statusFilter.has(k)?statusFilter.delete(k):statusFilter.add(k);render()}
 
+function jdCell(r,ce){return `<td class="jdc">${/^https?:\/\//.test(r.jd||"")?`<a class="jdl" href="${esc(r.jd)}" target="_blank" rel="noopener">🔗 Open</a>`:`<a class="jdl find" href="https://www.google.com/search?q=${encodeURIComponent((r.company||"")+" "+(r.role||"").replace(/\(role not in email\)/,"")+" job description")}" target="_blank" rel="noopener">🔎 Find</a>`}<button class="jdt${r.jdText?"":" none"}" data-act="jdview" title="${r.jdText?"View saved JD text":"Paste & save JD text"}">${r.jdText?"📄 JD":"📄 +"}</button><span class="ed jdv" data-f="jd"${ce} data-ph="paste link">${esc(r.jd||"")}</span></td>`}
+const gmailLink=r=>`https://mail.google.com/mail/?authuser=__GMAIL__#search/${encodeURIComponent((r.company||"").split(/[\s(/|]/)[0])}`;
+function renderPrep(){
+  const list=rows.filter(inTop).sort((a,b)=>(b.starred?1:0)-(a.starred?1:0)||String(b.updated||"").localeCompare(String(a.updated||"")));
+  $("prepN").textContent=list.length; $("pempty").style.display=list.length?"none":"block";
+  const ro=canWrite?"":" disabled"; const ce=canWrite?' contenteditable="plaintext-only"':"";
+  $("ptbody").innerHTML=list.map(r=>{
+    const s1=!!r.prepResume, s2=r.status!=="To apply", s3=!!r.prepOutreach;
+    const nx=!s1?"resume":!s2?"apply":"outreach";
+    const st=(k,done,num,lab)=>`<button class="step${done?" on":k===nx?" next":""}" data-act="step" data-step="${k}"${ro}>${done?"✓":num} ${lab}</button>`;
+    return `<tr data-id="${r.id}">
+      <td class="c-star"><button class="star${r.starred?" on":""}" data-act="star"${ro}>★</button></td>
+      <td class="co"><span class="ed" data-f="company"${ce} data-ph="Company" title="${esc(r.company)}">${esc(r.company)}</span> <a class="mail" href="${gmailLink(r)}" target="_blank" rel="noopener" title="Find in Gmail">↗</a></td>
+      <td class="role"><span class="ed clamp" data-f="role"${ce} data-ph="Role">${esc(r.role)}</span></td>
+      ${jdCell(r,ce)}
+      <td><div class="steps">${st("resume",s1,"①","简历改好")}<span class="arr">→</span>${st("apply",s2,"②","已投递")}<span class="arr">→</span>${st("outreach",s3,"③","Reach out")}</div>${s2&&r.applied?`<div class="age" style="margin-top:3px">Applied ${esc(r.applied)}</div>`:""}</td>
+      <td><select class="mini" data-f="type"${ro}>${opts(TYPES,r.type)}</select></td>
+      <td style="min-width:160px;max-width:240px"><span class="ed clamp" data-f="next"${ce} data-ph="—">${esc(r.next)}</span></td>
+      <td style="min-width:180px;max-width:300px"><span class="ed clamp" data-f="notes"${ce} data-ph="—">${esc(r.notes)}</span></td>
+      <td><button class="del" data-act="del" title="Delete"${ro}>✕</button></td></tr>`}).join("");
+}
 function opts(list,cur){return list.map(v=>`<option${v===cur?" selected":""}>${esc(v)}</option>`).join("")}
 function renderTable(){
   $("thead").innerHTML=COLS.map(c=>`<th data-k="${c.k}" class="${c.cls||""} ${sort.k===c.k?"sorted":""}"><span class="th-l">${c.t}${sort.k===c.k?`<span class="ar">${sort.dir==="asc"?"↑":"↓"}</span>`:""}</span>${c.f?`<button class="fbtn${colFilters[c.k].size?" on":""}" data-fk="${c.k}" title="Filter">${colFilters[c.k].size?colFilters[c.k].size:"▾"}</button>`:""}</th>`).join("");
@@ -282,24 +425,24 @@ function renderTable(){
   tb.innerHTML=list.map(r=>{
     const c=SCOLOR[r.status]||"applied"; const age=daysSince(r.updated||r.applied);
     const stale=r.status==="Applied"&&daysSince(r.applied)>=21;
-    const mail=`https://mail.google.com/mail/?authuser=__GMAIL__#search/${encodeURIComponent(r.company.split(/[\s(/|]/)[0])}`;
+    const mail=gmailLink(r);
     return `<tr data-id="${r.id}" class="${DEAD.has(r.status)?"rej":""}">
       <td class="c-star"><button class="star${r.starred?" on":""}" data-act="star"${ro}>★</button></td>
-      <td class="co"><span class="ed" data-f="company"${ce} data-ph="Company">${esc(r.company)}</span> <a class="mail" href="${mail}" target="_blank" rel="noopener" title="Find in Gmail">↗</a></td>
-      <td class="role"><span class="ed" data-f="role"${ce} data-ph="Role">${esc(r.role)}</span></td>
-      <td class="jdc">${/^https?:\/\//.test(r.jd||"")?`<a class="jdl" href="${esc(r.jd)}" target="_blank" rel="noopener">🔗 Open</a>`:`<a class="jdl find" href="https://www.google.com/search?q=${encodeURIComponent(r.company+" "+r.role.replace(/\(role not in email\)/,"")+" job description")}" target="_blank" rel="noopener">🔎 Find</a>`}<span class="ed jdv" data-f="jd"${ce} data-ph="paste link">${esc(r.jd||"")}</span></td>
+      <td class="co"><span class="ed" data-f="company"${ce} data-ph="Company" title="${esc(r.company)}">${esc(r.company)}</span> <a class="mail" href="${mail}" target="_blank" rel="noopener" title="Find in Gmail">↗</a></td>
+      <td class="role"><span class="ed clamp" data-f="role"${ce} data-ph="Role">${esc(r.role)}</span></td>
+      ${jdCell(r,ce)}
       <td><select class="mini" data-f="track"${ro}>${opts(TRACKS,r.track)}</select></td>
       <td><select class="mini" data-f="type"${ro}>${opts(TYPES,r.type)}</select></td>
       <td><input type="date" class="dt" data-f="applied" value="${esc(r.applied)}"${ro}></td>
       <td><select class="pill" data-f="status" style="color:var(--s-${c});background-color:var(--s-${c}-bg)"${ro}>${opts(STATUSES.map(s=>s.k),r.status)}</select></td>
       <td class="date">${esc(r.updated||"")}<div class="age${stale?" stale":""}">${age!=null?(stale?`${daysSince(r.applied)}d, no reply`:`${age}d ago`):""}</div></td>
-      <td style="min-width:180px"><span class="ed" data-f="next"${ce} data-ph="—">${esc(r.next)}</span></td>
-      <td style="min-width:200px"><span class="ed" data-f="notes"${ce} data-ph="—">${esc(r.notes)}</span></td>
+      <td style="min-width:160px;max-width:240px"><span class="ed clamp" data-f="next"${ce} data-ph="—">${esc(r.next)}</span></td>
+      <td style="min-width:180px;max-width:300px"><span class="ed clamp" data-f="notes"${ce} data-ph="—">${esc(r.notes)}</span></td>
       <td style="white-space:nowrap;color:var(--ink2);font-size:12px"><span class="ed" data-f="source"${ce} data-ph="—">${esc(r.source)}</span></td>
       <td><button class="del" data-act="del" title="Delete"${ro}>✕</button></td></tr>`}).join("");
-  $("countTxt").textContent=`Showing ${list.length} of ${rows.length}`;
+  const nA=rows.filter(r=>!inTop(r)).length; $("appliedN").textContent=nA; $("countTxt").textContent=`Showing ${list.length} of ${nA}`;
 }
-function render(){renderStats();renderTable()}
+function render(){renderStats();renderPrep();renderTable();renderTargets()}
 
 // ---- writes ----
 const pending=new Map();
@@ -310,21 +453,34 @@ async function save(id,patch){
   const p=prev.then(()=>col.doc(id).update(patch)).catch(e=>{toast("Save failed: "+(e&&e.code||"error"));if(e&&e.code==="invalid_argument"){canWrite=false;render()}});
   pending.set(id,p); await p;
 }
-$("tbody").addEventListener("change",e=>{
+$("viewApps").addEventListener("change",e=>{
   const el=e.target, tr=el.closest("tr"); if(!tr||!el.dataset.f)return;
   const id=tr.dataset.id, f=el.dataset.f, v=el.value; const patch={[f]:v};
   if(f==="status"){patch.updated=today()}
   save(id,patch).then(()=>{if(f==="status"||f==="track"||f==="type")render()});
 });
-$("tbody").addEventListener("focusout",e=>{
+$("viewApps").addEventListener("focusout",e=>{
   const el=e.target; if(!el.classList||!el.classList.contains("ed"))return;
   const id=el.closest("tr").dataset.id, f=el.dataset.f, v=el.textContent.trim(); const r=rows.find(x=>x.id===id);
   if(r&&r[f]!==v)save(id,{[f]:v}).then(()=>{if(f==="jd")renderTable()});
 });
-$("tbody").addEventListener("keydown",e=>{if(e.target.classList.contains("ed")&&e.key==="Enter"&&!e.shiftKey){e.preventDefault();e.target.blur()}});
-$("tbody").addEventListener("click",e=>{
+$("viewApps").addEventListener("keydown",e=>{if(e.target.classList.contains("ed")&&e.key==="Enter"&&!e.shiftKey){e.preventDefault();e.target.blur()}});
+$("viewApps").addEventListener("click",e=>{
   const b=e.target.closest("button[data-act]"); if(!b)return; const id=b.closest("tr").dataset.id; const r=rows.find(x=>x.id===id);
+  if(b.dataset.act==="jdview"){openJd(id);return}
   if(b.dataset.act==="star"){save(id,{starred:!r.starred}).then(render);b.classList.toggle("on")}
+  if(b.dataset.act==="step"){
+    const k=b.dataset.step; const patch={prepTrack:true,updated:today()};
+    if(k==="resume")patch.prepResume=!r.prepResume;
+    if(k==="outreach")patch.prepOutreach=!r.prepOutreach;
+    if(k==="apply"){
+      if(r.status==="To apply"){patch.status="Applied";patch.applied=r.applied||today()}
+      else if(r.status==="Applied"){patch.status="To apply";patch.applied=""}
+      else{toast("Already past Applied — change status in the table");return}
+    }
+    const done=(patch.prepOutreach??r.prepOutreach)&&((patch.status??r.status)!=="To apply");
+    save(id,patch).then(()=>{render(); if(done)toast("✓ 三步完成 — moved to Applied list")});
+  }
   if(b.dataset.act==="del"){
     if(!b.classList.contains("confirm")){b.classList.add("confirm");b.textContent="Delete?";setTimeout(()=>{if(b.isConnected){b.classList.remove("confirm");b.textContent="✕"}},2500);return}
     rows=rows.filter(x=>x.id!==id);render();
@@ -344,7 +500,7 @@ async function addRow(extra){
 }
 $("btnAdd").onclick=()=>{const p=$("addPanel");p.classList.toggle("open");if(p.classList.contains("open"))$("jdText").focus()};
 $("btnCancel").onclick=()=>{$("addPanel").classList.remove("open");$("jdText").value="";$("fillMsg").textContent=""};
-$("btnBlank").onclick=async()=>{$("addPanel").classList.remove("open");const id=await addRow();const c=id&&document.querySelector(`tr[data-id="${id}"] [data-f="company"]`);if(c)c.focus()};
+$("btnBlank").onclick=async()=>{$("addPanel").classList.remove("open");const id=await addRow({status:"To apply",applied:"",prepTrack:true});const c=id&&document.querySelector(`tr[data-id="${id}"] [data-f="company"]`);if(c)c.focus()};
 let sampleNs; let filling=false;
 $("btnFill").onclick=async()=>{
   const txt=$("jdText").value.trim(); if(!txt){toast("Paste a JD first");return}
@@ -373,7 +529,7 @@ JOB POSTING:
     const extra={company:ok(out.company),role:ok(out.role)||"(role not in JD)",type:TYPES_.includes(out.type)?out.type:"Full-time",
       track:TRACKS.includes(out.track)?out.track:"Other",jd:/^https?:\/\//.test(ok(out.jd))?ok(out.jd):"",
       notes:[ok(out.location)&&("📍 "+ok(out.location)),ok(out.keyreqs)&&("Key reqs: "+ok(out.keyreqs))].filter(Boolean).join(" · "),
-      next:ok(out.deadline)?("Apply by "+ok(out.deadline)):"",source:"Added from JD"};
+      next:ok(out.deadline)?("Apply by "+ok(out.deadline)):"",source:"Added from JD",jdText:/^https?:\/\/\S+$/.test(txt)?"":txt.slice(0,20000),status:"To apply",applied:"",prepTrack:true};
     if(!extra.company){$("fillMsg").textContent="Couldn't find a company name — check the paste or add a blank row.";return}
     const id=await addRow(extra);
     if(id){$("jdText").value="";$("addPanel").classList.remove("open");
@@ -384,10 +540,27 @@ JOB POSTING:
   }finally{filling=false;b.disabled=false;b.textContent="✨ Auto-fill from JD"}
 };
 $("btnCsv").onclick=async()=>{
-  const keys=["company","role","jd","track","type","applied","status","updated","next","notes","source","starred"];
+  const keys=["company","role","jd","jdText","track","type","applied","status","updated","next","notes","source","starred"];
   const csv=[keys.join(",")].concat(filtered().map(r=>keys.map(k=>`"${String(r[k]??"").replace(/"/g,'""')}"`).join(","))).join("\n");
   try{await navigator.clipboard.writeText(csv);toast("CSV copied — paste into Sheets/Excel")}catch{toast("Clipboard blocked by browser")}
 };
+
+// ---- JD text viewer ----
+let jmId=null;
+function openJd(id){
+  const r=rows.find(x=>x.id===id); if(!r)return; jmId=id;
+  $("jmCo").textContent=r.company||""; $("jmRole").textContent=r.role||"";
+  $("jmLink").innerHTML=/^https?:\/\//.test(r.jd||"")?`<a class="jdl" href="${esc(r.jd)}" target="_blank" rel="noopener">🔗 Open posting</a>`:"No posting link";
+  $("jmNote").textContent=r.jdNote?("· "+r.jdNote):"";
+  const t=$("jmText"); t.value=r.jdText||""; t.readOnly=!canWrite; $("jmSave").disabled=!canWrite; $("jmMsg").textContent="";
+  $("jdModal").classList.add("open"); t.scrollTop=0; if(!r.jdText&&canWrite)t.focus();
+}
+function closeJd(){$("jdModal").classList.remove("open");jmId=null}
+$("jmClose").onclick=closeJd;
+$("jdModal").addEventListener("mousedown",e=>{if(e.target.id==="jdModal")closeJd()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&jmId)closeJd()});
+$("jmCopy").onclick=async()=>{try{await navigator.clipboard.writeText($("jmText").value);toast("JD copied")}catch{toast("Clipboard blocked by browser")}};
+$("jmSave").onclick=async()=>{if(!jmId)return; const v=$("jmText").value.trim(); const id=jmId; await save(id,{jdText:v}); toast("JD saved"); closeJd(); render()};
 
 // ---- header filter popover ----
 const pop=document.createElement("div"); pop.className="pop"; document.body.appendChild(pop); let popKey=null;
@@ -439,6 +612,120 @@ $("btnSync").onclick=async()=>{
   }catch(e){resetSyncBtn();toast("Couldn't start update: "+((e&&(e.code||e.message))||"error"))}
 };
 
+// ---- target companies ----
+let targets=[]; let tcol=null;
+const PRIOS=["High","Medium","Low"];
+const SPONS=["✅ Sponsors H-1B","⚠️ Unclear","❌ No sponsorship","— Not checked"];
+const spCls=v=>v.startsWith("✅")?"interview":v.startsWith("⚠")?"progress":v.startsWith("❌")?"rejected":"closed";
+function setView(v){
+  $("viewApps").style.display=v==="apps"?"":"none"; $("viewTargets").style.display=v==="targets"?"":"none"; $("viewRadar").style.display=v==="radar"?"":"none";
+  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  try{localStorage.setItem("trk_view",v)}catch{}
+}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>setView(b.dataset.v));
+const tMatch=t=>(t.match||t.name||"").trim().toLowerCase();
+function appsFor(t){const m=tMatch(t); if(!m)return []; return rows.filter(r=>(r.company||"").toLowerCase().includes(m))}
+function renderTargets(){
+  $("tabAppsN").textContent=rows.filter(r=>r.status!=="To apply").length||"";
+  $("tabTgtN").textContent=targets.length||"";
+  const ae=document.activeElement; if(ae&&ae.closest&&ae.closest("#tgrid")&&ae.classList.contains("ed"))return;
+  const ro=canWrite?"":" disabled"; const ce=canWrite?' contenteditable="plaintext-only"':"";
+  const list=[...targets].sort((a,b)=>PRIOS.indexOf(a.priority)-PRIOS.indexOf(b.priority)||(a.name||"").localeCompare(b.name||""));
+  $("tgrid").innerHTML=list.length?list.map(t=>{
+    const a=appsFor(t), sp=t.sponsor||"— Not checked", sc=spCls(sp);
+    const live=a.filter(r=>!DEAD.has(r.status)&&r.status!=="To apply").length;
+    const link=/^https?:\/\//.test(t.link||"")?`<a class="jdl" href="${esc(t.link)}" target="_blank" rel="noopener">Careers ↗</a>`:"";
+    const f=(k,lab,ph)=>`<div class="tc-l">${lab}</div><span class="ed tc-v" data-tf="${k}"${ce} data-ph="${ph}">${esc(t[k]||"")}</span>`;
+    return `<div class="tcard p-${(t.priority||"Medium").toLowerCase()}" data-id="${t.id}">
+      <div class="tc-h"><span class="ed tc-name" data-tf="name"${ce} data-ph="Company name">${esc(t.name||"")}</span>
+        <select class="mini" data-tf="priority"${ro}>${opts(PRIOS,t.priority||"Medium")}</select>
+        <button class="del" data-tact="del" title="Remove"${ro}>✕</button></div>
+      <div class="tc-row"><select class="pill" data-tf="sponsor" style="color:var(--s-${sc});background-color:var(--s-${sc}-bg)"${ro}>${opts(SPONS,sp)}</select>
+        <button class="tc-apps${a.length?" has":""}" data-tact="apps" title="Show in Applications">${a.length?`${a.length} in tracker${live?` · ${live} active`:""}`:"Not applied yet"}</button>${link}</div>
+      ${f("roles","Open roles","Roles worth applying to")}
+      ${f("why","Why / notes","Fit, sponsorship evidence, contacts")}
+      ${f("next","Next step","—")}
+      ${f("link","Careers link","paste link")}
+    </div>`}).join(""):`<div class="empty">No target companies yet — click “+ Add company”.</div>`;
+}
+async function saveT(id,patch){
+  const t=targets.find(x=>x.id===id); if(t)Object.assign(t,patch);
+  if(!tcol){toast("Not connected — change not saved");return}
+  try{await tcol.doc(id).update(patch)}catch(e){toast("Save failed: "+(e&&e.code||"error"))}
+}
+$("tgrid").addEventListener("change",e=>{const el=e.target,c=el.closest(".tcard");if(!c||!el.dataset.tf)return;saveT(c.dataset.id,{[el.dataset.tf]:el.value}).then(renderTargets)});
+$("tgrid").addEventListener("focusout",e=>{const el=e.target;if(!el.classList||!el.classList.contains("ed"))return;const id=el.closest(".tcard").dataset.id,k=el.dataset.tf,v=el.textContent.trim();const t=targets.find(x=>x.id===id);if(t&&t[k]!==v)saveT(id,{[k]:v}).then(()=>setTimeout(renderTargets,0))});
+$("tgrid").addEventListener("keydown",e=>{if(e.target.classList.contains("ed")&&e.key==="Enter"&&!e.shiftKey){e.preventDefault();e.target.blur()}});
+$("tgrid").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-tact]"); if(!b)return; const id=b.closest(".tcard").dataset.id; const t=targets.find(x=>x.id===id);
+  if(b.dataset.tact==="apps"){setView("apps");Object.values(colFilters).forEach(s=>s.clear());$("q").value=tMatch(t);render();return}
+  if(b.dataset.tact==="del"){
+    if(!b.classList.contains("confirm")){b.classList.add("confirm");b.textContent="Remove?";setTimeout(()=>{if(b.isConnected){b.classList.remove("confirm");b.textContent="✕"}},2500);return}
+    targets=targets.filter(x=>x.id!==id);renderTargets(); if(tcol)tcol.doc(id).delete().then(()=>toast("Removed")).catch(()=>toast("Remove failed"));
+  }
+});
+$("btnAddT").onclick=async()=>{
+  if(!tcol||!canWrite){toast("Can't add — not connected");return}
+  const id="t"+Date.now().toString(36); const t={name:"",priority:"Medium",sponsor:"— Not checked",roles:"",why:"",next:"",link:"",match:""};
+  targets.push({id,...t}); renderTargets();
+  const n=document.querySelector(`.tcard[data-id="${id}"] .tc-name`); if(n)n.focus();
+  try{await tcol.doc(id).set(t)}catch(e){toast("Add failed: "+(e&&e.code||"error"))}
+};
+{let v0="apps";try{v0=localStorage.getItem("trk_view")||"apps"}catch{} setView(["targets","radar"].includes(v0)?v0:"apps")}
+
+
+// ---- radar (daily job leads) ----
+let leads=[]; let lcol=null;
+const FR={new:["🆕 24h","new",0],"1-3":["🟢 1–3 days","d13",1],"4-7":["🟡 4–7 days","d47",2],old:["7+ days","old",3],unk:["Posted date unknown","unk",4]};
+const frOf=l=>FR[l.fresh]||FR.unk;
+const spC=v=>/offered|✅/i.test(v||"")&&!/not/i.test(v||"")?"sp-ok":/case|🟡/i.test(v||"")?"sp-mid":/not offered|❌/i.test(v||"")?"sp-no":"";
+function renderRadar(){
+  const days=+$("rDays").value, hide=$("rHideSkip").checked;
+  const cut=new Date(Date.now()-days*864e5).toISOString().slice(0,10);
+  let L=leads.filter(l=>(l.date||"")>=cut && !(hide&&l.status==="skip"));
+  const fresh=leads.filter(l=>l.date===(leads.map(x=>x.date).sort().pop())&&l.status!=="skip").length;
+  $("tabRadN").textContent=fresh||"";
+  if(!L.length){$("radarBody").innerHTML=`<div class="empty">${leads.length?"No roles in this range":"No roles yet — they appear here after the next job-radar run"}</div>`;return}
+  const byDay={}; L.forEach(l=>(byDay[l.date]=byDay[l.date]||[]).push(l));
+  $("radarBody").innerHTML=Object.keys(byDay).sort().reverse().map(d=>{
+    const arr=byDay[d].sort((a,b)=>frOf(a)[2]-frOf(b)[2]||(b.stars||0)-(a.stars||0));
+    const want=arr.filter(l=>l.status==="want").length;
+    return `<div class="rd-day">${d===today()?"Today":d}<span class="c">${arr.length} roles${want?` · ✋ ${want} picked`:""}</span></div><div class="rd-grid">${arr.map(l=>{
+      const f=frOf(l); const st=l.status||"new";
+      return `<div class="lead f-${f[1]} st-${st}" data-id="${l.id}">
+        <div class="ld-top"><span class="fr ${f[1]}">${esc(l.posted?`${f[0]} · ${l.posted}`:f[0])}</span><span class="stars">${"★".repeat(l.stars||0)}</span>${l.track?`<span class="trk">Track ${esc(l.track)}</span>`:""}${l.protected?`<span class="prot">🛡 Apply yourself / get a referral</span>`:""}</div>
+        <div class="ld-co">${esc(l.company)}</div>
+        <div class="ld-role">${esc(l.role)}</div>
+        <div class="ld-meta">${l.location?`<span>📍 ${esc(l.location)}</span>`:""}${l.sponsor?`<span class="${spC(l.sponsor)}">🪪 ${esc(l.sponsor)}</span>`:""}${l.deadline?`<span>⏰ ${esc(l.deadline)}</span>`:""}${l.source?`<span>via ${esc(l.source)}</span>`:""}</div>
+        ${l.why?`<div class="ld-why">${esc(l.why)}</div>`:""}
+        <div class="ld-act">${/^https?:\/\//.test(l.link||"")?`<a href="${esc(l.link)}" target="_blank" rel="noopener">Open JD ↗</a>`:`<span style="margin-right:auto;font-size:12px;color:var(--ink3)">${esc(l.link||"")}</span>`}
+          ${st==="want"?`<span class="rs rs-${l.resumeStatus||"wait"}" title="${esc(l.resumeNote||l.resumePath||"")}">${{done:"📄 Resume ready",doing:"✍️ Writing resume…",blocked:"⚠️ Blocked"}[l.resumeStatus]||"⏳ Queued"}</span>`:""}
+          <button class="want${st==="want"?" on":""}" data-lact="want"${canWrite?"":" disabled"}>${st==="want"?"✓ Added to To apply":"✋ Want"}</button>
+          <button data-lact="skip"${canWrite?"":" disabled"}>${st==="skip"?"Restore":"Skip"}</button></div>
+      </div>`}).join("")}</div>`}).join("");
+}
+async function saveL(id,patch){const l=leads.find(x=>x.id===id);if(l)Object.assign(l,patch);renderRadar();if(!lcol){toast("Not connected — change not saved");return}try{await lcol.doc(id).update(patch)}catch(e){toast("Save failed: "+(e&&e.code||"error"))}}
+$("radarBody").addEventListener("click",async e=>{
+  const b=e.target.closest("button[data-lact]"); if(!b)return; const id=b.closest(".lead").dataset.id; const l=leads.find(x=>x.id===id); if(!l)return;
+  if(b.dataset.lact==="skip"){saveL(id,{status:l.status==="skip"?"new":"skip"});return}
+  if(l.status==="want"){toast("Already in To apply");return}
+  const dup=rows.find(r=>(r.company||"").toLowerCase()===(l.company||"").toLowerCase()&&(r.role||"").toLowerCase()===(l.role||"").toLowerCase());
+  if(dup){saveL(id,{status:"want",appId:dup.id});toast("Already in your tracker · resume writer started…");fireResume(l);return}
+  const T={A:"PM/TPM",B:"Strategy/Ops",C:"Data/BA"};
+  const appId=await addRow({status:"To apply",applied:"",prepTrack:true,company:l.company||"",role:l.role||"",jd:/^https?:\/\//.test(l.link||"")?l.link:"",track:T[(l.track||"").charAt(0)]||"Other",type:/intern/i.test(l.role||"")?"Internship":"Full-time",source:"Job radar · "+(l.source||""),notes:[l.why,l.sponsor&&("Sponsorship: "+l.sponsor),l.deadline&&("Deadline: "+l.deadline),l.track&&("Track "+l.track)].filter(Boolean).join(" · "),starred:(l.stars||0)>=5});
+  saveL(id,{status:"want",appId:appId||""}); toast("✋ Added to To apply · resume writer started…");
+  fireResume(l);
+});
+const RESUME_TRIGGER="__RESUME_TRIGGER_ID__"; // optional: leave as-is if you do not use the resume writer
+async function fireResume(l){
+  if(RESUME_TRIGGER.startsWith("__"))return;
+  if(!mcpNs){try{mcpNs=await claude.use("mcp")}catch{mcpNs=null}}
+  if(!mcpNs){toast("Couldn't wake the resume writer — its daily run will pick this up");return}
+  try{await mcpNs.callTool("Claude Code Remote","fire_trigger",{trigger_id:RESUME_TRIGGER,text:"Picked on the tracker (✋ Want): "+(l.company||"")+" | "+(l.role||"")+". Tailor the resume now."})}
+  catch(e){toast("Resume writer didn't start: "+((e&&(e.code||e.message))||"error")+" — its daily run will pick this up")}
+}
+$("rDays").onchange=renderRadar; $("rHideSkip").onchange=renderRadar;
+
 // ---- connect ----
 render();
 (async()=>{
@@ -447,6 +734,11 @@ render();
   if(!db){clearTimeout(timer);setSync("err","Offline");const b=$("banner");b.style.display="block";b.textContent="Data store unavailable in this view — open the tracker signed in on claude.ai to see and edit your applications.";return}
   try{const u=await claude.use("user"); if(u&&u.can){const w=await u.can("data.write"); if(w===false)canWrite=false}}catch{}
   col=db.collection("apps");
+  tcol=db.collection("targets");
+  tcol.onSnapshot(s=>{targets=s.docs.map(d=>({id:d.id,...d.data()}));renderTargets()},()=>{});
+  lcol=db.collection("leads");
+  lcol.onSnapshot(s=>{leads=s.docs.map(d=>({id:d.id,...d.data()}));renderRadar()},()=>{});
+  db.doc("meta/radar").onSnapshot(s=>{if(!s.exists)return;const d=s.data()||{};$("radarSync").textContent="Last run: "+(d.lastRun?fmtTime(d.lastRun):"—")+(d.summary?" · "+d.summary:"")},()=>{});
   col.onSnapshot(snap=>{
     if(!snap.metadata.fromCache){clearTimeout(timer);setSync("ok","Saved · live")}
     const focused=document.activeElement&&document.activeElement.classList&&document.activeElement.classList.contains("ed");
@@ -462,3 +754,6 @@ render();
 </script>
 </body>
 </html>
+
+
+</body></html>

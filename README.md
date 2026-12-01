@@ -73,11 +73,34 @@ If you use Claude with Gmail connected, the skill in [`claude-skill/gmail-job-tr
 - A **↻ Update from Gmail** button and a daily auto-update, with push alerts for OAs and interviews
 - Claude reads every email in full before deciding a status, so it is more accurate than keyword rules
 
+### New: from "find a role" to "resume ready" · 新：从找岗位到简历一条龙
+
+Two optional add-ons turn the tracker into a full pipeline. Every step that sends or submits stays with you.
+
+```mermaid
+flowchart LR
+  R[🛰 Job radar<br/>daily task] -->|fresh roles, newest first| T[Tracker · Job radar tab]
+  T -->|✋ Want| A[To apply row]
+  A -->|fire_trigger| W[✍️ Resume writer<br/>tailors resume]
+  W -->|PDF + ① Resume ready| A
+  W -.->|Gmail draft| Y[You review & submit]
+  Y --> G[Gmail confirmation]
+  G -->|daily sync| T
+```
+
+| Add-on | What it does | Guide |
+|---|---|---|
+| 🛰 **Job radar** | Every morning, pulls new roles from Gmail job alerts, school / career boards you're signed in to, company career sites and web search. Ranks **newest first**, then by fit; skips anything already in your tracker. Push alert with the top 3. | [`references/job-radar.md`](claude-skill/gmail-job-tracker/references/job-radar.md) |
+| ✍️ **Resume writer** | Click ✋ Want on a role and it tailors your resume (your own resume skill), saves the PDF, ticks "① Resume ready", and drafts the hand-off email. Never submits or sends anything. | [`references/resume-writer.md`](claude-skill/gmail-job-tracker/references/resume-writer.md) |
+
+> 中文：每天早上自动找新岗位（先按「新」排），在 tracker 的「🛰 Job radar」页签里点 ✋ 就会自动定制简历、点亮「① 简历改好」，最后投递仍由你确认。
+
 **Install (2 minutes) · 安装**
 1. Download [`gmail-job-tracker-skill.zip`](gmail-job-tracker-skill.zip).
 2. In Claude, go to **Settings → Capabilities → Skills → Upload skill** and upload the zip.
 3. Connect Gmail: **Settings → Connectors → Gmail**.
 4. Ask Claude: **"Build my job tracker from my Gmail"** / 「用我的 Gmail 做一个求职 tracker」.
+5. Optional: **"Add the job radar and resume writer"** / 「加上每日找岗位和自动做简历」.
 
 > 用 Claude 的朋友推荐用这个：和作者自用的版本一模一样，数据只在你自己的 Claude 账号里。
 
